@@ -103,7 +103,9 @@ builder.Services.AddScoped<ILessonCompletionRepository, LessonCompletionReposito
 builder.Services.AddScoped<ILessonCompletionService, LessonCompletionService>();
 builder.Services.AddScoped<IAccessValidatorService, AccessValidatorService>();
 builder.Services.AddScoped<ICertificateRepository, CertificateRepository>();
+builder.Services.AddScoped<ICertificateService, CertificateService>();
 builder.Services.AddScoped<IReviewRepository, ReviewRepository>();
+builder.Services.AddScoped<IReviewService, ReviewService>();
 
 builder.Services.AddScoped<JwtTokenGenerator>();
 
@@ -135,8 +137,20 @@ builder.Services.AddSwaggerGen(c =>
     });
 });
 
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowReact", p =>
+        p.WithOrigins("http://localhost:5173")
+         .AllowAnyHeader()
+         .AllowAnyMethod());
+});
+
+
+
 
 var app = builder.Build();
+
+app.UseCors("AllowReact");
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())

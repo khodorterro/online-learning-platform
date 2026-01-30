@@ -13,6 +13,7 @@ public partial class User
 
     public string HashedPassword { get; set; } = null!;
 
+    public bool IsActive { get; set; } = true;
     public string? Role { get; set; }
 
     public DateTime CreatedAt { get; set; }

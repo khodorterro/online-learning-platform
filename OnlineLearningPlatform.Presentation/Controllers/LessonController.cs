@@ -10,7 +10,7 @@ namespace OnlineLearningPlatform.Presentation.Controllers
 {
     [Route("api/lessons")]
     [ApiController]
-    [Authorize] 
+ 
     public class LessonController : ControllerBase
     {
         private readonly IlessonService _lessonService;
@@ -23,6 +23,7 @@ namespace OnlineLearningPlatform.Presentation.Controllers
         }
 
         [HttpGet("course/{courseId:int}")]
+        [Authorize]
         public async Task<IActionResult> GetLessonsByCourse(int courseId)
         {
             int userId = User.GetUserId();
@@ -33,7 +34,16 @@ namespace OnlineLearningPlatform.Presentation.Controllers
             return Ok(_mapper.Map<IEnumerable<LessonResponseDTO>>(lessons));
         }
 
+        [HttpGet("course/{courseId:int}/lessontitles")]
+        public async Task<IActionResult> GetLessonsTitlesByCourse(int courseId)
+        {
+            var lessons = await _lessonService.GetTitlesByCourseIdAsync(courseId);
+
+            return Ok(lessons);
+        }
+
         [HttpGet("{id:int}")]
+        [Authorize]
         public async Task<IActionResult> GetById(int id)
         {
             int userId = User.GetUserId();

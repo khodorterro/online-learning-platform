@@ -11,8 +11,7 @@ public partial class Certificate
 
     public int UserId { get; set; }
 
-    public string? DownloadUrl { get; set; }
-
+    public required string CertificateId { get; set; }
     public DateTime GeneratedAt { get; set; }
 
     public virtual Course Course { get; set; } = null!;

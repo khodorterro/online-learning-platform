@@ -62,5 +62,13 @@ namespace OnlineLearning.BusinessLayer.Services
             return await _completionRepository
                 .GetByUserIdAsync(userId);
         }
+        public async Task<IEnumerable<LessonCompletion>> GetCompletedLessonsByCourseAsync(
+    int userId,
+    int courseId)
+        {
+            return await _completionRepository
+                .GetCompletedLessonsByCourseAsync(userId, courseId);
+        }
+
     }
 }

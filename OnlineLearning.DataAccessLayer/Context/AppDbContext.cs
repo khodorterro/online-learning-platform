@@ -61,7 +61,6 @@ public partial class AppDbContext : DbContext
         {
             entity.HasKey(e => e.Id).HasName("PK__Certific__3214EC07AB135AA7");
 
-            entity.Property(e => e.DownloadUrl).HasMaxLength(500);
             entity.Property(e => e.GeneratedAt)
                 .HasDefaultValueSql("(getdate())")
                 .HasColumnType("datetime");

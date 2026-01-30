@@ -11,5 +11,10 @@ namespace OnlineLearning.BusinessLayer.Interfaces
     {
         Task CompleteLessonAsync(int userId, int lessonId);
         Task<IEnumerable<LessonCompletion>> GetCompletedLessonsAsync(int userId);
+        Task<IEnumerable<LessonCompletion>> GetCompletedLessonsByCourseAsync(
+    int userId,
+    int courseId
+);
+
     }
 }

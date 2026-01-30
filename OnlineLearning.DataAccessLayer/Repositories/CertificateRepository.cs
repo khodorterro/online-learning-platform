@@ -26,10 +26,15 @@ namespace OnlineLearning.DataAccessLayer.Repositories
         }
 
 
-        public async Task<Certificate?> GetByUserAndCourseAsync(int userId,int courseId)
+        public async Task<Certificate?> GetByUserAndCourseAsync(int userId, int courseId)
         {
-            return await _context.Certificates.FirstOrDefaultAsync(c =>c.UserId == userId && c.CourseId == courseId);
+            return await _context.Certificates
+                .Include(c => c.Course)
+                .FirstOrDefaultAsync(c =>
+                    c.UserId == userId &&
+                    c.CourseId == courseId);
         }
+
 
         public async Task<IEnumerable<Certificate>> GetByUserIdAsync(int userId)
         {

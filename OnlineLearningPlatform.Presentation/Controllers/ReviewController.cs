@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.ActionConstraints;
 using OnlineLearning.BusinessLayer.Helpers;
 using OnlineLearning.BusinessLayer.Interfaces;
 using OnlineLearningPlatform.Presentation.DTOs;
@@ -48,5 +49,21 @@ namespace OnlineLearningPlatform.Presentation.Controllers
             var reviews = await _service.GetByCourseIdAsync(courseId);
             return Ok(_mapper.Map<IEnumerable<ReviewResponseDTO>>(reviews));
         }
+
+        [HttpGet("ReviewsNumber")]
+        public async Task<IActionResult> ReviewsNumber()
+        {
+            var reviews = await _service.GetNumberOfReviews();
+            return Ok(reviews);
+        }
+
+        [Authorize(Roles = "Admin")]
+        [HttpGet("AllReviews")]
+        public async Task<IActionResult> AllReviews()
+        {
+            var reviews=await _service.GetAllReviews();
+            return Ok(_mapper.Map<IEnumerable<ReviewResponseDTO>>(reviews));
+        }
+
     }
 }

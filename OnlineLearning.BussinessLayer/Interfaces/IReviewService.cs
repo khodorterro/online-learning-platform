@@ -11,5 +11,8 @@ namespace OnlineLearning.BusinessLayer.Interfaces
     {
         Task<Review> CreateAsync(int userId,int courseId,int rating,string? comment);
         Task<IEnumerable<Review>> GetByCourseIdAsync(int courseId);
+        Task<int> GetNumberOfReviews();
+
+        Task<IEnumerable<Review>> GetAllReviews();
     }
 }

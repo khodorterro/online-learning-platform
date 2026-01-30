@@ -42,5 +42,15 @@ namespace OnlineLearning.DataAccessLayer.Repositories
                 .OrderByDescending(r => r.CreatedAt)
                 .ToListAsync();
         }
+
+        public async Task<int> GetNumberOfReviews()
+        {
+            return await _context.Reviews .CountAsync();
+        }
+
+        public async Task<IEnumerable<Review>> GetAllReviews()
+        {
+            return await _context.Reviews.AsNoTracking().Include(r=>r.User).ToListAsync();
+        }
     }
 }

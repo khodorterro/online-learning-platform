@@ -1,6 +1,7 @@
 ﻿using OnlineLearning.BusinessLayer.Interfaces;
 using OnlineLearning.DataAccessLayer.Entities;
 using OnlineLearning.DataAccessLayer.Interfaces;
+using System.Collections.Generic;
 
 namespace OnlineLearning.BusinessLayer.Services
 {
@@ -73,6 +74,12 @@ namespace OnlineLearning.BusinessLayer.Services
 
             return await _lessonRepository.GetByCourseIdAsync(courseId);
         }
+        public async Task<IEnumerable<string>> GetTitlesByCourseIdAsync(int courseId)
+        {
+            return (await _lessonRepository.GetByCourseIdAsync(courseId))
+                   .Select(l => l.Title);
+        }
+
 
         public async Task<Lesson> GetByIdWithAccessAsync(
             int lessonId,

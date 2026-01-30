@@ -53,6 +53,7 @@ namespace OnlineLearning.BusinessLayer.Services
                 CategoryId = categoryId,
                 Difficulty = difficulty,
                 Thumbnail = thumbnail,
+                IsPublished = false
             };
             await _CourseRepository.AddAsync(course);
             return course;
@@ -68,7 +69,7 @@ namespace OnlineLearning.BusinessLayer.Services
             return await _CourseRepository.GetPublichedAsync();
         }
         public async Task<Course?> UpdateAsync(int id, string title, string shortDescription, string longDescription,
-            string difficulty, string thumbnail, bool isPublished,int InstructorId)
+            string difficulty, string thumbnail,int InstructorId)
         {
             await ValidateInstructorOwnershipAsync(id, InstructorId);
 
@@ -80,9 +81,18 @@ namespace OnlineLearning.BusinessLayer.Services
             course.LongDescription = longDescription;
             course.Difficulty = difficulty;
             course.Thumbnail = thumbnail;
-            course.IsPublished = isPublished;
             await _CourseRepository.UpdateAsync(course);
             return course;
+        }
+
+        public async Task<bool> PublishCourse(int id)
+        {
+            var course = await _CourseRepository.GetByIdAsync(id);
+            if (course == null)
+                return false;
+            course.IsPublished= true;
+            await _CourseRepository.UpdateAsync(course);
+            return true;
         }
         public async Task<IEnumerable<Course>> GetAvailableCoursesAsync(int userId,string role)
         {

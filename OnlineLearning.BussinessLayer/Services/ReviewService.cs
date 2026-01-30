@@ -1,4 +1,5 @@
-﻿using OnlineLearning.DataAccessLayer.Entities;
+﻿using OnlineLearning.BusinessLayer.Interfaces;
+using OnlineLearning.DataAccessLayer.Entities;
 using OnlineLearning.DataAccessLayer.Interfaces;
 using System;
 using System.Collections.Generic;
@@ -8,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace OnlineLearning.BusinessLayer.Services
 {
-    public class ReviewService
+    public class ReviewService : IReviewService
     {
         private readonly IReviewRepository _reviewRepo;
         private readonly IEnrolledCourseRepository _enrollmentRepo;
@@ -21,15 +22,15 @@ namespace OnlineLearning.BusinessLayer.Services
             _enrollmentRepo = enrollmentRepo;
         }
 
-        public async Task<Review> CreateAsync(int userId,int courseId,int rating,string? comment)
+        public async Task<Review> CreateAsync(int userId, int courseId, int rating, string? comment)
         {
-            // 1️⃣ Must be enrolled
+
             if (!await _enrollmentRepo.IsUserEnrolledAsync(userId, courseId))
                 throw new UnauthorizedAccessException(
                     "You must enroll before reviewing"
                 );
 
-            // 2️⃣ One review only
+
             if (await _reviewRepo.ExistsAsync(userId, courseId))
                 throw new InvalidOperationException(
                     "You already reviewed this course"
@@ -48,9 +49,18 @@ namespace OnlineLearning.BusinessLayer.Services
             return review;
         }
 
-        public Task<IEnumerable<Review>> GetByCourseIdAsync(int courseId)
+        public async  Task<IEnumerable<Review>> GetByCourseIdAsync(int courseId)
         {
-           return  _reviewRepo.GetByCourseIdAsync(courseId);
+            return await _reviewRepo.GetByCourseIdAsync(courseId);
+        }
+        public async  Task<int> GetNumberOfReviews()
+        {
+            return await _reviewRepo.GetNumberOfReviews();
+        }
+        public async Task<IEnumerable<Review>> GetAllReviews()
+        {
+            return await _reviewRepo.GetAllReviews();
         }
     }
+
 }

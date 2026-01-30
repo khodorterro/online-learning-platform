@@ -49,5 +49,17 @@ namespace OnlineLearning.DataAccessLayer.Repositories
                     lc.Lesson.CourseId == courseId
                 );
         }
+        public async Task<IEnumerable<LessonCompletion>> GetCompletedLessonsByCourseAsync(
+    int userId,
+    int courseId)
+        {
+            return await _context.LessonCompletions
+                .Where(lc =>
+                    lc.UserId == userId &&
+                    lc.Lesson.CourseId == courseId)
+                .Include(lc => lc.Lesson)
+                .ToListAsync();
+        }
+
     }
 }

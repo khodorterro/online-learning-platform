@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 using OnlineLearning.BusinessLayer.Helpers;
 using OnlineLearning.BusinessLayer.Interfaces;
 using OnlineLearningPlatform.Presentation.DTOs;
@@ -32,6 +33,13 @@ namespace OnlineLearningPlatform.Presentation.Controllers
             var users = await _userService.GetAllAsync();
             return Ok(_mapper.Map<IEnumerable<UserResponseDTO>>(users));
         }
+        [Authorize(Roles = "Admin")]
+        [HttpGet("UsersCount")]
+        public async Task<IActionResult> GetCount()
+        {
+            var users = await _userService.GetAllAsync();
+            return Ok(users.Count());
+        }
 
         [Authorize(Roles = "Admin")]
         [HttpGet("{id:int}")]
@@ -52,7 +60,7 @@ namespace OnlineLearningPlatform.Presentation.Controllers
                 dto.FullName,
                 dto.Email,
                 dto.Password,
-                dto.Role
+                "Student"
             );
 
             return CreatedAtAction(nameof(GetById),
@@ -106,6 +114,38 @@ namespace OnlineLearningPlatform.Presentation.Controllers
             var updatedUser = await _userService.UpdateAsync(ID, dto.FullName, dto.Role);
 
             return Ok(_mapper.Map<UserResponseDTO>(updatedUser));
+        }
+        [Authorize(Roles = "Admin")]
+        [HttpPut("DeActive/{id:int}")]
+        public async Task<IActionResult> DeActive(int id)
+        {
+            int ID = id;
+            var updatedUser = await _userService.DeActive(ID);
+
+            if(updatedUser)
+            {
+                return Ok("User Deactivate");
+            }
+            else
+            {
+                return BadRequest("error while deactivating the user");
+            }
+        }
+        [Authorize(Roles = "Admin")]
+        [HttpPut("Active/{id:int}")]
+        public async Task<IActionResult> Active(int id)
+        {
+            int ID = id;
+            var updatedUser = await _userService.Active(ID);
+
+            if (updatedUser)
+            {
+                return Ok("User activated successfully");
+            }
+            else
+            {
+                return BadRequest("error while activating the user");
+            }
         }
         [Authorize]
         [HttpPut("me/change-password")]

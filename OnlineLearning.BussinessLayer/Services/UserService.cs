@@ -2,9 +2,11 @@
 using OnlineLearning.BusinessLayer.Interfaces;
 using OnlineLearning.DataAccessLayer.Entities;
 using OnlineLearning.DataAccessLayer.Interfaces;
+using OnlineLearning.DataAccessLayer.Migrations;
 using OnlineLearning.DataAccessLayer.Repositories;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Text;
@@ -44,6 +46,7 @@ namespace OnlineLearning.BusinessLayer.Services
                 HashedPassword=PasswordHasher.Hash(password),
                 Role = role,
                 CreatedAt = DateTime.UtcNow,
+                IsActive = true
             };
             
             await _userRepository.AddAsync(user);
@@ -83,7 +86,28 @@ namespace OnlineLearning.BusinessLayer.Services
             await _userRepository.UpdateAsync(user);
             return user;
         }
+        public async Task<bool> DeActive(int id)
+        {
+            var user = await _userRepository.GetByIdAsync(id);
+            if (user == null)
+                return false;
 
+            user.IsActive = false;
+
+            await _userRepository.UpdateAsync(user);
+            return true;
+        }
+        public async Task<bool> Active(int id)
+        {
+            var user = await _userRepository.GetByIdAsync(id);
+            if (user == null)
+                return false;
+
+            user.IsActive = true;
+
+            await _userRepository.UpdateAsync(user);
+            return true;
+        }
         public async Task<bool> ChangePasswordAsync(int userId, string currentPassword, string newPassword)
         {
             var user = await _userRepository.GetByIdAsync(userId);

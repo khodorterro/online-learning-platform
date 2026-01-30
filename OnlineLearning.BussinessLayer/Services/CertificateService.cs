@@ -9,7 +9,18 @@ using System.Threading.Tasks;
 
 namespace OnlineLearning.BusinessLayer.Services
 {
-    public class CertificateService
+    public static class CertificateIdGenerator
+    {
+        public static string Generate()
+        {
+            var year = DateTime.UtcNow.Year;
+            var random = new Random();
+            var number = random.Next(100000, 999999);
+
+            return $"CERT-{year}-{number}";
+        }
+    }
+    public class CertificateService : ICertificateService
     {
         private readonly ICertificateRepository _certificateRepo;
         private readonly ICourseProgressService _progressService;
@@ -21,6 +32,7 @@ namespace OnlineLearning.BusinessLayer.Services
             _certificateRepo = certificateRepo;
             _progressService = progressService;
         }
+
 
         public async Task<Certificate> GenerateAsync(int userId, int courseId)
         {
@@ -43,7 +55,8 @@ namespace OnlineLearning.BusinessLayer.Services
                 UserId = userId,
                 CourseId = courseId,
                 GeneratedAt = DateTime.UtcNow,
-                DownloadUrl = $"certificates/{userId}_{courseId}.pdf"
+                CertificateId=CertificateIdGenerator.Generate()
+
             };
 
             await _certificateRepo.AddAsync(certificate);
@@ -59,5 +72,6 @@ namespace OnlineLearning.BusinessLayer.Services
         {
             return _certificateRepo.GetByUserIdAsync(userId);
         }
+
     }
 }

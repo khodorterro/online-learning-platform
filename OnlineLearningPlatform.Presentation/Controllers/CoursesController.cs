@@ -9,7 +9,7 @@ namespace OnlineLearningPlatform.Presentation.Controllers
 {
     [Route("api/courses")]
     [ApiController]
-    [Authorize] 
+
     public class CoursesController : ControllerBase
     {
         private readonly ICourseService _courseService;
@@ -20,8 +20,22 @@ namespace OnlineLearningPlatform.Presentation.Controllers
             _courseService = courseService;
             _mapper = mapper;
         }
+        
+        [HttpGet("Public")]
+        public async Task<IActionResult> GetAllPublic()
+        {
+            var courses= await _courseService.GetAllAsync();
+            return Ok(_mapper.Map<IEnumerable<CourseResponseDTO>>(courses));
+        }
+        [HttpGet("CoursesCount")]
+        public async Task<IActionResult> GetNumberOfCourses()
+        {
+            var courses = await _courseService.GetAllAsync();
+            return Ok(courses.Count());
+        }
 
         [HttpGet]
+        [Authorize]
         public async Task<IActionResult> GetAll()
         {
             int userId = User.GetUserId();
@@ -35,17 +49,15 @@ namespace OnlineLearningPlatform.Presentation.Controllers
         [HttpGet("{id:int}")]
         public async Task<IActionResult> GetById(int id)
         {
-            int userId = User.GetUserId();
-            string role = User.GetRole();
 
-            var course = await _courseService.GetByIdWithAccessAsync(id, userId, role);
+            var course = await _courseService.GetByIdAsync(id);
 
             return Ok(_mapper.Map<CourseResponseDTO>(course));
         }
 
 
         [Authorize(Roles = "Instructor")]
-        [HttpPost]
+        [HttpPost("create")]
         public async Task<IActionResult> CreateCourse(CreateCourseDTO dto)
         {
             int instructorId = User.GetUserId();
@@ -63,9 +75,23 @@ namespace OnlineLearningPlatform.Presentation.Controllers
             int instructorId = User.GetUserId();
 
             var course = await _courseService.UpdateAsync(id,dto.Title,dto.ShortDescription,dto.LongDescription,
-                dto.Difficulty,dto.Thumbnail,dto.IsPublished,instructorId);
+                dto.Difficulty,dto.Thumbnail,instructorId);
 
             return Ok(_mapper.Map<CourseResponseDTO>(course));
+        }
+
+        [Authorize(Roles = "Admin")]
+        [HttpPut("Publish/{id:int}")]
+        public async Task<IActionResult> Publish(int id)
+        {
+
+            var published = await _courseService.PublishCourse(id);
+
+            if(published)
+            {
+                return Ok("Course published successfully");
+            }
+            return BadRequest("Course not found");
         }
     }
 }

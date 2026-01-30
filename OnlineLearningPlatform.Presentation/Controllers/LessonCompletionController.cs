@@ -41,5 +41,23 @@ namespace OnlineLearningPlatform.Presentation.Controllers
 
             return Ok(_mapper.Map<IEnumerable<LessonCompletionResponseDTO>>(lessons));
         }
+
+        [HttpGet("course/{courseId:int}/user/{userId:int}")]
+        public async Task<IActionResult> GetCompletedLessonsByCourse(
+       int courseId,
+       int userId)
+        {
+            var completions = await _service
+                .GetCompletedLessonsByCourseAsync(userId, courseId);
+
+            var lessonIds = completions
+                .Select(c => c.LessonId)
+                .Distinct()
+                .ToList();
+
+            return Ok(lessonIds);
+        }
+
+
     }
 }

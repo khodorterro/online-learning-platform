@@ -50,15 +50,24 @@ namespace OnlineLearningPlatform.Presentation.Mapping
 
             CreateMap<EnrolledCourse, EnrolledCourseResponseDTO>()
               .ForMember(dest => dest.CourseTitle,
-                     opt => opt.MapFrom(src => src.Course.Title));
+                     opt => opt.MapFrom(src => src.Course.Title))
+            .ForMember(dest => dest.CourseThumbnail,
+                     opt => opt.MapFrom(src => src.Course.Thumbnail));
 
             CreateMap<LessonCompletion, LessonCompletionResponseDTO>()
                 .ForMember(dest => dest.LessonTitle,
                      opt => opt.MapFrom(src => src.Lesson.Title));
+             
 
             CreateMap<Review, ReviewResponseDTO>()
                 .ForMember(dest => dest.UserName,
                      opt => opt.MapFrom(src => src.User.FullName));
+
+            CreateMap<Certificate, CertificateResponseDto>()
+              .ForMember(dest => dest.CourseTitle,
+                opt => opt.MapFrom(src => src.Course.Title))
+              .ForMember(dest => dest.CourseThumbnail,
+                opt => opt.MapFrom(src => src.Course.Thumbnail));
 
 
         }

@@ -14,5 +14,10 @@ namespace OnlineLearning.DataAccessLayer.Interfaces
 
         Task<IEnumerable<LessonCompletion>> GetByUserIdAsync(int userId);
         Task<int> CountCompletedLessonsAsync(int userId, int courseId);
+        Task<IEnumerable<LessonCompletion>> GetCompletedLessonsByCourseAsync(
+    int userId,
+    int courseId
+);
+
     }
 }

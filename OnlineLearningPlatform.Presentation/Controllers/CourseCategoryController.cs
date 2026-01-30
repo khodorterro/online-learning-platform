@@ -8,7 +8,7 @@ namespace OnlineLearningPlatform.Presentation.Controllers
 {
     [Route("api/course-categories")]
     [ApiController]
-    [Authorize]
+
     public class CourseCategoryController : ControllerBase
     {
         private readonly ICourseCategoryService _courseCategoryService;

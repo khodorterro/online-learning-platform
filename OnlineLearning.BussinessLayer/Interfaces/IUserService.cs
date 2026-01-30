@@ -15,6 +15,8 @@ namespace OnlineLearning.BusinessLayer.Interfaces
         Task<User> RegisterAsync(string fullName, string email, string password, string role);
         Task<User?> AuthenticateAsync(string email, string password);
         Task<User?> UpdateAsync(int id, string fullName, string role);
+        Task<bool> DeActive(int id);
+        Task<bool> Active(int id);
         Task<bool> ChangePasswordAsync(int userId, string currentPassword, string newPassword);
     }
 }

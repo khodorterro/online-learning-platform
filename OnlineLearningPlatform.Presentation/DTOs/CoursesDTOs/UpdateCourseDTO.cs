@@ -7,6 +7,5 @@
         public string LongDescription { get; set; } = null!;
         public string Difficulty { get; set; } = null!;
         public string Thumbnail { get; set; } = null!;
-        public bool IsPublished { get; set; }
     }
 }

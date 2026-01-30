@@ -15,6 +15,7 @@ namespace OnlineLearning.BusinessLayer.Interfaces
         Task<Lesson?> UpdateAsync(int id, string title, string content, string? videoUrl,int order, int? estimatedDuration, int instructorId);
         Task<bool> DeleteAsync(int id, int instructorId);
         Task<Lesson> GetByIdWithAccessAsync(int lessonId,int userId,string role);
+        Task<IEnumerable<string>> GetTitlesByCourseIdAsync(int courseId);
 
     }
 }
